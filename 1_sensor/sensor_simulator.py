@@ -30,6 +30,7 @@ def on_connect(client, userdata, flags, rc):
 def main():
     client = mqtt.Client(client_id=DEVICE_ID)
     client.on_connect = on_connect
+    client.username_pw_set("fog_user", "FogAI@2026")
     client.connect(BROKER_HOST, BROKER_PORT, keepalive=60)
     client.loop_start()
     t = 0

@@ -122,13 +122,16 @@ def on_connect(client, userdata, flags, rc):
 if __name__ == "__main__":
     init_db()
     client_pub.connect(BROKER_HOST, BROKER_PORT)
+    print("✅ client_pub connecté")  # ← ajoute cette ligne
     client_pub.loop_start()
+    
 
     client = mqtt.Client(client_id="fog_node_main")
     client.on_connect = on_connect
     client.on_message = on_message
+# client.username_pw_set("fog_user", "FogAI@2026")
     client.connect(BROKER_HOST, BROKER_PORT, keepalive=60)
-
+    print("✅ client.connect() appelé") 
     print("=" * 60)
     print("  🌫️  FOG NODE DÉMARRÉ")
     print("=" * 60)

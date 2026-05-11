@@ -70,6 +70,7 @@ if __name__ == "__main__":
     client = mqtt.Client(client_id="cloud_receiver")
     client.on_connect = on_connect
     client.on_message = on_message
+    client.username_pw_set("fog_user", "FogAI@2026")
     client.connect(BROKER_HOST, BROKER_PORT, keepalive=60)
     print("=" * 50)
     print("  SERVICE CLOUD DEMARRE")
